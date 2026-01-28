@@ -1,13 +1,13 @@
-﻿@model PageData<Product>
+﻿@model ProductListViewModel
 <h1>Welcome to my Online Shop</h1>
 
     <div class="container mt-4">
         <div class="row">
-            @foreach (var item in Model.Data)
+            @foreach (var item in Model.Data.Data)
             {
                @Html.Partial("ProductSummary", item)
             }
-            <div page-model="Model.PageInfo" page-action="Index">
+            <div page-model="Model.Data.PageInfo" page-action="Index">
 
             </div>
         </div>

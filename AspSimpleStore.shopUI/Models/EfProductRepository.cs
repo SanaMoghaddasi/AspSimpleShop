@@ -7,7 +7,7 @@
         {
             this.storeDbContext = storeDbContext;
         }
-        public PageData<Product> GetAll(int pageNumber, int pageSize)
+        public PageData<Product> GetAll(int pageNumber, int pageSize, string category)
         {
             var result = new PageData<Product>
             {
@@ -18,8 +18,8 @@
                 }
             };
 
-            result.Data =  storeDbContext.Products.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
-            result.PageInfo.TotalCount = storeDbContext.Products.Count();
+            result.Data =  storeDbContext.Products.Where(c=>string.IsNullOrWhiteSpace(category) || c.Category==category).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+            result.PageInfo.TotalCount = storeDbContext.Products.Where(c => string.IsNullOrWhiteSpace(category) || c.Category == category).Skip((pageNumber - 1) * pageSize).Count();
             return result;
         }
     }
