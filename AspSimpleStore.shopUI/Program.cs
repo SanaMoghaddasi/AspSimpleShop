@@ -14,7 +14,11 @@ app.UseDeveloperExceptionPage();
 app.UseStatusCodePages();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseEndpoints(endpoints => endpoints.MapDefaultControllerRoute());
-
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute("pagination", "/{controller=home}/{action=index}/Page{PageNumber}");
+    endpoints.MapDefaultControllerRoute();
+}
+);
 
 app.Run();

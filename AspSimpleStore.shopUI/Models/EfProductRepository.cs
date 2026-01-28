@@ -7,9 +7,9 @@
         {
             this.storeDbContext = storeDbContext;
         }
-        public List<Product> GetAll()
+        public List<Product> GetAll(int pageNumber, int pageSize)
         {
-            return storeDbContext.Products.ToList();
+            return storeDbContext.Products.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
         }
     }
 }
