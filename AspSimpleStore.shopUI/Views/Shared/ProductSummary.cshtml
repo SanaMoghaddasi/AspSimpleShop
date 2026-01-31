@@ -7,6 +7,13 @@
             <h6 class="card-subtitle mb-2 text-muted">@Model.Category</h6>
             <p class="card-text">@Model.Description</p>
             <span class="badge bg-success">@Model.Price.ToString("N0")</span>
+            <span> 
+                <form asp-controller="Basket" asp-action="AddToBasket" method="post" >
+                <input type="hidden" value="@Model.Id" name="productId"/>
+                <input type="hidden" value="@ViewContext.HttpContext.Request.Path" name="returnUrl"/>
+                <input type="submit" value="AddToBasket"/>
+                </form> 
+            </span>
         </div>
     </div>
 </div>

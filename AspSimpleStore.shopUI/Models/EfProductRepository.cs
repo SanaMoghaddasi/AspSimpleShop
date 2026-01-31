@@ -24,4 +24,9 @@
         }
         public List<string> GetAllCategories()=>
        storeDbContext.Products.Select(c => c.Category).Distinct().ToList();
+
+    public Product GetById(int id)
+    {
+        return storeDbContext.Products.FirstOrDefault(p => p.Id == id);
     }
+}

@@ -26,7 +26,7 @@
 
         public void Clear() => _items.Clear();
 
-        public IEnumerable<BasketItem> Items => Items;
+        public IEnumerable<BasketItem> Items => _items;
     }
     public class BasketItem {
         public int Id { get; set; }

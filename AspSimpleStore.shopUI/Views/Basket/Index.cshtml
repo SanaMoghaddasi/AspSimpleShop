@@ -1,0 +1,73 @@
+﻿@model BasketPageViewModel
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">🛒 Your Shopping Basket</h4>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0 text-center align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.Basket.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Product.Name</td>
+
+                            <td class="text-success fw-bold">
+                                @item.Product.Price.ToString("C")
+                            </td>
+
+                            <td>
+                                <span class="badge bg-secondary fs-6">
+                                    @item.Quantity
+                                </span>
+                            </td>
+
+                            <td>
+                            @(item.Quantity * item.Product.Price)
+                            </td>
+                            <td>
+                                <form asp-action="RemoveFromBasket" asp-controller="Basket" method="post">
+                                    <input type="hidden" name="productId" value="@item.Product.Id">
+                                    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+                                    <input type="submit" class="btn btn-danger" value="Remove">
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr class="table-dark text-white">
+                        <td colspan="3" class="text-end fw-bold fs-5">
+                            Total Price:
+                        </td>
+                        <td class="fw-bold fs-5 text-warning">
+                            @Model.Basket.TotalPrice().ToString("C")
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="card-footer d-flex justify-content-between">
+            <a href="@Model.ReturnUrl" class="btn btn-outline-primary">
+                ← Continue Shopping
+            </a>
+
+            <a href="/Checkout" class="btn btn-success">
+                Proceed to Checkout →
+            </a>
+        </div>
+    </div>
+</div>
