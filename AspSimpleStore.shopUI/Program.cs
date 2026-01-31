@@ -21,6 +21,5 @@ app.UseEndpoints(endpoints =>
     endpoints.MapControllerRoute("pagination", "/{controller=home}/{action=index}/{category}");
     endpoints.MapDefaultControllerRoute();
 }
-);
-
+    );
 app.Run();

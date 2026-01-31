@@ -1,5 +1,5 @@
-﻿namespace AspSimpleStore.shopUI.Models
-{
+﻿namespace AspSimpleStore.shopUI.Models;
+
     public class EfProductRepository : IProductRepository
     {
         private readonly StoreDbContext storeDbContext;
@@ -19,8 +19,9 @@
             };
 
             result.Data =  storeDbContext.Products.Where(c=>string.IsNullOrWhiteSpace(category) || c.Category==category).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
-            result.PageInfo.TotalCount = storeDbContext.Products.Where(c => string.IsNullOrWhiteSpace(category) || c.Category == category).Skip((pageNumber - 1) * pageSize).Count();
+            result.PageInfo.TotalCount = storeDbContext.Products.Where(c => string.IsNullOrWhiteSpace(category) || c.Category == category).Count();
             return result;
         }
+        public List<string> GetAllCategories()=>
+       storeDbContext.Products.Select(c => c.Category).Distinct().ToList();
     }
-}

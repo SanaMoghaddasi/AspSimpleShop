@@ -30,55 +30,24 @@ namespace AspSimpleStore.ShopUI.Infrastructures
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
             IUrlHelper urlHelper = urlHelperFactory.GetUrlHelper(ViewContext);
-
-            output.TagName = "ul";
-            output.Attributes.SetAttribute("class", "pagination justify-content-center");
-
-            TagBuilder prevLi = new("li");
-            prevLi.AddCssClass("page-item");
-
-            if (PageModel.PageNumber == 1)
-                prevLi.AddCssClass("disabled");
-
-            TagBuilder prevLink = new("a");
-            prevLink.AddCssClass("page-link");
-            prevLink.Attributes["href"] = urlHelper.Action(PageAction, new { pageNumber = PageModel.PageNumber - 1 });
-            prevLink.InnerHtml.Append("«");
-
-            prevLi.InnerHtml.AppendHtml(prevLink);
-            output.Content.AppendHtml(prevLi);
-
+            TagBuilder result = new("div");
             for (int i = 1; i <= PageModel.PageCount; i++)
             {
-                TagBuilder li = new("li");
-                li.AddCssClass("page-item");
+                TagBuilder tag = new("a");
+                tag.Attributes["href"] = urlHelper.Action(PageAction, new { pageNumber = i });
 
-                if (i == PageModel.PageNumber)
-                    li.AddCssClass("active");
+                if (PageClassesEnabled)
+                {
+                    tag.AddCssClass(PageClass);
+                    tag.AddCssClass(i == PageModel.PageNumber
+                    ? PageClassSelected : PageClassNormal);
+                }
 
-                TagBuilder a = new("a");
-                a.AddCssClass("page-link");
-                a.Attributes["href"] = urlHelper.Action(PageAction, new { pageNumber = i });
-                a.InnerHtml.Append(i.ToString());
 
-                li.InnerHtml.AppendHtml(a);
-                output.Content.AppendHtml(li);
+                tag.InnerHtml.Append(i.ToString());
+                result.InnerHtml.AppendHtml(tag);
             }
-
-            TagBuilder nextLi = new("li");
-            nextLi.AddCssClass("page-item");
-
-            if (PageModel.PageNumber == PageModel.PageCount)
-                nextLi.AddCssClass("disabled");
-
-            TagBuilder nextLink = new("a");
-            nextLink.AddCssClass("page-link");
-            nextLink.Attributes["href"] = urlHelper.Action(PageAction, new { pageNumber = PageModel.PageNumber + 1 });
-            nextLink.InnerHtml.Append("»");
-
-            nextLi.InnerHtml.AppendHtml(nextLink);
-            output.Content.AppendHtml(nextLi);
+            output.Content.AppendHtml(result.InnerHtml);
         }
-
     }
 }
