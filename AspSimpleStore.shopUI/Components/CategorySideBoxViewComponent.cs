@@ -1,8 +1,5 @@
-﻿using AspSimpleStore.shopUI.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿namespace AspSimpleStore.shopUI.Components;
 
-namespace AspSimpleStore.shopUI.Components
-{
     public class CategorySideBoxViewComponent:ViewComponent
     {
         private readonly IProductRepository productRepository;
@@ -17,4 +14,4 @@ namespace AspSimpleStore.shopUI.Components
             return View(productRepository.GetAllCategories());
         }
     }
-}
+

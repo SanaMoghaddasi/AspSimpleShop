@@ -9,6 +9,8 @@ builder.Services.AddDbContext<StoreDbContext>(options=>options.UseSqlServer(cnnS
 builder.Services.AddScoped<IProductRepository, EfProductRepository>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSession();
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+builder.Services.AddScoped<Basket>(c=>SessionBasket.GetBasket(c));
 
 var app = builder.Build();
 
