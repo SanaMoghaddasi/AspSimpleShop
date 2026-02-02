@@ -18,15 +18,23 @@
                 }
             };
 
-            result.Data =  storeDbContext.Products.Where(c=>string.IsNullOrWhiteSpace(category) || c.Category==category).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
-            result.PageInfo.TotalCount = storeDbContext.Products.Where(c => string.IsNullOrWhiteSpace(category) || c.Category == category).Count();
+            result.Data =  storeDbContext.Products.Where(c=>string.IsNullOrWhiteSpace(category) || c.Category.Name == category).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+            result.PageInfo.TotalCount = storeDbContext.Products.Where(c => string.IsNullOrWhiteSpace(category) || c.Category.Name == category).Count();
             return result;
         }
-        public List<string> GetAllCategories()=>
-       storeDbContext.Products.Select(c => c.Category).Distinct().ToList();
 
     public Product GetById(int id)
     {
         return storeDbContext.Products.FirstOrDefault(p => p.Id == id);
     }
+}
+public class EfCategoryRepository:ICategoryRepository
+{
+    private readonly StoreDbContext storeDbContext;
+    public EfCategoryRepository(StoreDbContext storeDbContext)
+    {
+        this.storeDbContext = storeDbContext;
+    }
+    public List<string> GetAllCategories() =>
+     storeDbContext.Categories.Select(c => c.Name). ToList();
 }

@@ -12,6 +12,7 @@ builder.Services.AddSession();
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddScoped<Basket>(c=>SessionBasket.GetBasket(c));
 builder.Services.AddScoped<IOrderRepository, EfOrderRepository>();
+builder.Services.AddScoped<ICategoryRepository, EfCategoryRepository>();
 
 var app = builder.Build();
 

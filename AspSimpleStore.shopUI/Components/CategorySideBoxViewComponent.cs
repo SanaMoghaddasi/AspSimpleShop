@@ -2,16 +2,16 @@
 
     public class CategorySideBoxViewComponent:ViewComponent
     {
-        private readonly IProductRepository productRepository;
-        public CategorySideBoxViewComponent(IProductRepository productRepository)
+        private readonly ICategoryRepository _categoryRepository;
+        public CategorySideBoxViewComponent(ICategoryRepository categoryRepository)
         {
-            this.productRepository = productRepository;
+            _categoryRepository = categoryRepository;
         }
         public IViewComponentResult Invoke()
         {
             var currentCategory = RouteData?.Values["category"];
             ViewBag.Category = currentCategory;
-            return View(productRepository.GetAllCategories());
+            return View(_categoryRepository.GetAllCategories());
         }
     }
 

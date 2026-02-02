@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AspSimpleStore.shopUI.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20260201070846_addOrder")]
-    partial class addOrder
+    [Migration("20260202111300_init")]
+    partial class init
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -23,6 +23,35 @@ namespace AspSimpleStore.shopUI.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+
+            modelBuilder.Entity("AspSimpleStore.shopUI.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "mobile"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Laptop"
+                        });
+                });
 
             modelBuilder.Entity("AspSimpleStore.shopUI.Models.Order", b =>
                 {
@@ -83,9 +112,8 @@ namespace AspSimpleStore.shopUI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -100,13 +128,15 @@ namespace AspSimpleStore.shopUI.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Products");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Category = "Mobile",
+                            CategoryId = 1,
                             Description = "perfect phone",
                             Name = "Realme Neo8",
                             Price = 30000000
@@ -114,7 +144,7 @@ namespace AspSimpleStore.shopUI.Migrations
                         new
                         {
                             Id = 2,
-                            Category = "Mobile",
+                            CategoryId = 1,
                             Description = "not bad phone",
                             Name = "Honor Magic8 Pro Air",
                             Price = 60000000
@@ -122,7 +152,7 @@ namespace AspSimpleStore.shopUI.Migrations
                         new
                         {
                             Id = 3,
-                            Category = "Mobile",
+                            CategoryId = 1,
                             Description = "no rival",
                             Name = "ZTE nubia RedMagic 11 Air",
                             Price = 0
@@ -130,7 +160,7 @@ namespace AspSimpleStore.shopUI.Migrations
                         new
                         {
                             Id = 4,
-                            Category = "Laptop",
+                            CategoryId = 2,
                             Description = "foldable",
                             Name = "HP Chromebook 14a",
                             Price = 399000000
@@ -138,7 +168,7 @@ namespace AspSimpleStore.shopUI.Migrations
                         new
                         {
                             Id = 5,
-                            Category = "Laptop",
+                            CategoryId = 2,
                             Description = "custom cursor",
                             Name = "HP Elite c640 14\" FHD",
                             Price = 88000000
@@ -146,7 +176,7 @@ namespace AspSimpleStore.shopUI.Migrations
                         new
                         {
                             Id = 6,
-                            Category = "Laptop",
+                            CategoryId = 2,
                             Description = "combination of windows and android",
                             Name = "Lenovo Chrome 14M9610",
                             Price = 70000000
@@ -166,6 +196,17 @@ namespace AspSimpleStore.shopUI.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("AspSimpleStore.shopUI.Models.Product", b =>
+                {
+                    b.HasOne("AspSimpleStore.shopUI.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("AspSimpleStore.shopUI.Models.Order", b =>
