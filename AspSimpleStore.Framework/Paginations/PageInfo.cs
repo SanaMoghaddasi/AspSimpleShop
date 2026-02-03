@@ -1,4 +1,4 @@
-﻿namespace AspSimpleStore.shopUI.Models
+﻿namespace AspSimpleStore.Framework.Paginations
 {
     public class PageInfo
     {
@@ -10,11 +10,5 @@
 
 
         public int PageNumber { get; set; }
-    }
-
-    public class PageData<T>
-    {
-        public  List<T> Data { get; set; }
-        public  PageInfo PageInfo { get; set; }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using AspSimpleStore.shopUI.Models;
+using AspSimpleStore.Infra.Data.Sql.Categories;
 
 var builder = WebApplication.CreateBuilder(args);
 

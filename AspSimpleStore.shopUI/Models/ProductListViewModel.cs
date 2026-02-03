@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using AspSimpleStore.Framework.Paginations;
 
 namespace AspSimpleStore.shopUI.Models
 {

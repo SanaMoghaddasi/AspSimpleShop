@@ -1,6 +1,8 @@
-﻿namespace AspSimpleStore.shopUI.Models;
+﻿using AspSimpleStore.Framework.Paginations;
 
-    public class EfProductRepository : IProductRepository
+namespace AspSimpleStore.shopUI.Models;
+
+public class EfProductRepository : IProductRepository
     {
         private readonly StoreDbContext storeDbContext;
         public EfProductRepository(StoreDbContext storeDbContext)
@@ -27,14 +29,4 @@
     {
         return storeDbContext.Products.FirstOrDefault(p => p.Id == id);
     }
-}
-public class EfCategoryRepository:ICategoryRepository
-{
-    private readonly StoreDbContext storeDbContext;
-    public EfCategoryRepository(StoreDbContext storeDbContext)
-    {
-        this.storeDbContext = storeDbContext;
-    }
-    public List<string> GetAllCategories() =>
-     storeDbContext.Categories.Select(c => c.Name). ToList();
 }

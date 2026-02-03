@@ -1,4 +1,4 @@
-﻿using AspSimpleStore.shopUI.Models;
+﻿using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 
 namespace AspSimpleStore.shopUI.Extensions

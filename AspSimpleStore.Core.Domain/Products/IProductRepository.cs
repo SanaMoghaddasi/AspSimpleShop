@@ -1,4 +1,6 @@
-﻿namespace AspSimpleStore.shopUI.Models;
+﻿using AspSimpleStore.Framework.Paginations;
+
+namespace AspSimpleStore.shopUI.Models;
 
 public interface IProductRepository
     {

@@ -3,7 +3,21 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.7.34031.279
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspSimpleStore.shopUI", "AspSimpleStore.shopUI\AspSimpleStore.shopUI.csproj", "{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AspSimpleStore.shopUI", "AspSimpleStore.shopUI\AspSimpleStore.shopUI.csproj", "{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01.Core", "01.Core", "{73011135-40FE-4A5B-A118-1DB6C37808B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspSimpleStore.Core.Domain", "AspSimpleStore.Core.Domain\AspSimpleStore.Core.Domain.csproj", "{61FC1EFD-423D-4092-8477-9F2F4A8AD255}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "00.Framework", "00.Framework", "{30EED357-0229-4FE7-B1FD-871BE9D23F73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspSimpleStore.Framework", "AspSimpleStore.Framework\AspSimpleStore.Framework.csproj", "{8346431D-719B-426F-A44E-55908769AB6A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02.Infra", "02.Infra", "{664B62C2-31FA-4999-8800-5451C3FE2E66}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03.Endpoints", "03.Endpoints", "{713C283B-AFFD-409F-B8B6-890F307F378F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspSimpleStore.Infra.Data.Sql", "AspSimpleStore.Infra.Data.Sql\AspSimpleStore.Infra.Data.Sql.csproj", "{94FFBA16-C714-43FD-B6F3-915D304E8967}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,9 +29,27 @@ Global
 		{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61FC1EFD-423D-4092-8477-9F2F4A8AD255}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61FC1EFD-423D-4092-8477-9F2F4A8AD255}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61FC1EFD-423D-4092-8477-9F2F4A8AD255}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61FC1EFD-423D-4092-8477-9F2F4A8AD255}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8346431D-719B-426F-A44E-55908769AB6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8346431D-719B-426F-A44E-55908769AB6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8346431D-719B-426F-A44E-55908769AB6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8346431D-719B-426F-A44E-55908769AB6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94FFBA16-C714-43FD-B6F3-915D304E8967}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94FFBA16-C714-43FD-B6F3-915D304E8967}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94FFBA16-C714-43FD-B6F3-915D304E8967}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94FFBA16-C714-43FD-B6F3-915D304E8967}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DBFC514A-E2EE-46BA-8D0B-9F7AE8C1FFAC} = {713C283B-AFFD-409F-B8B6-890F307F378F}
+		{61FC1EFD-423D-4092-8477-9F2F4A8AD255} = {73011135-40FE-4A5B-A118-1DB6C37808B5}
+		{8346431D-719B-426F-A44E-55908769AB6A} = {30EED357-0229-4FE7-B1FD-871BE9D23F73}
+		{94FFBA16-C714-43FD-B6F3-915D304E8967} = {664B62C2-31FA-4999-8800-5451C3FE2E66}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9A411DFD-78E8-462F-A479-CB3758A1DD43}
